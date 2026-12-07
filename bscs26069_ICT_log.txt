@@ -1,0 +1,47 @@
+Task 1:
+What i did: Created a GitHub repository and added a README file.
+Task 2:
+What i did: Made a text file and pasted my API keys after copying from different websites(grok, pinecone etc).
+Task 5: created a cloudfare account and did exactly hwo the steps were mentioned in the lab manual.
+No errors encountered.
+Task 6: copy pasted code provided into the code cell and then pasted my API keys where it was mentioned in the code.
+Task 7:
+Uploaded the given PDF of the book into the code cell number 3 while it was running and encountered no errors whatsoever.
+Task 8:
+Wrote the system prompt on my own by using the rules of a good prompt and prayed that it works without any error. 
+Encountered no error
+Task 9:
+changed the chunk settings for three indexes, using different entries as gven in the lab manual.
+I just wrote the entries one after another and my pinecone dashboard had those mentioned
+worked with no errors encountered.
+Task 10:
+Investigation
+I ran sections 4 and 5 using the relevant index. Then, I carried out a new chat where I asked the same question. I pasted the response into my report.
+Settings/values:
+Question: what is deep learning?
+Setup A index: bscs260095-chunk200
+Setup B index: bscs26095-chunk500
+Setup C index: bscs26095-chunk1000-2
+
+Issues and solutions:
+Chatbot would not load so I changed settings to include share=False.
+Setup A: Provided detailed information.
+Setup B: Produced incorrect and/or unrelated information.
+Setup C: Information was more general than that provided by A and failed to identify layers and feature learning.
+Ideal set up was A as it accurately stated that deep learning is a sub-type of machine learning, whereas B talked generally about machine learning.
+
+Report saved as: BSCS26095_ICT_Lab13_Report
+Preparation for dissemination
+I substituted all API keys for dummy keys and exported my notebook in .ipynb format.
+Dummy keys: YOUR_PINECONE_API_KEY, YOUR_GROQ_API_KEY, YOUR_CLOUDFLARE_API_TOKEN and YOUR_CLOUDFLARE_ACCOUNT_ID.
+Issues and solutions:
+Notebook does not contain any API keys.
+Logging
+As I worked through tasks I documented my progress within this file. Within my log I noted the websites I referenced, my system prompt and the three chunk set ups along with my investigation outcomes.
+File name: BSCS26095_ICT_log.txt
+Issues and solutions:
+Log has been successfully prepared.
+Dissemination to GitHub I added the following files to my GitHub repository. Files: 1. BSCS26095_ICT_Lab13.ipynb 2. BSCS26095_ICT_Lab13_Report.pdf 3. BSCS26095_ICT_log.txt Issues and solutions: All three files have been successfully added to my GitHub repository. The repository link has also been submitted via gcr.
+
+
+
