@@ -1,0 +1,701 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-page: #f2f4f7;
+  --bg-card: #fffaf4;
+  --bg-chat: linear-gradient(180deg, #fff1e0 0%, #ffe6cc 100%);
+  --bg-bot-msg: #ffffff;
+  --bg-user-msg: #d97742;
+  --bg-chip: #fff7ed;
+  --bg-chip-hover: #fde8d2;
+  --bg-input: #ffffff;
+  --bg-prop-card: rgba(255, 255, 255, 0.72);
+  --border-prop-card: rgba(255, 255, 255, 0.9);
+  --prop-line: #e5e9f0;
+  --prop-ring: #f0c29a;
+  --prop-dot: #c8ced6;
+  --orb-1: #f6c89f;
+  --orb-2: #d7e2ee;
+
+  --text-main: #2b211b;
+  --text-muted: #7c6a5e;
+  --text-light: #ffffff;
+
+  --border-main: #eedbc7;
+  --accent: #d97742;
+  --accent-dark: #c06230;
+  --accent-glow: rgba(217, 119, 66, 0.18);
+
+  --wave-back: rgba(217, 119, 66, 0.12);
+  --wave-front: rgba(246, 180, 120, 0.22);
+  --gloss-sheen: rgba(255, 255, 255, 0.45);
+
+  --shadow-card: 0 24px 60px rgba(43, 33, 27, 0.12), 0 6px 18px rgba(43, 33, 27, 0.06);
+  --shadow-soft: 0 6px 16px rgba(120, 72, 36, 0.08);
+  --shadow-btn: 0 6px 14px rgba(217, 119, 66, 0.28);
+  --shadow-prop: 0 14px 32px rgba(30, 41, 59, 0.06);
+}
+
+/* Dark theme: gloss black & navy blue */
+body.dark-theme {
+  --bg-page: #05070b;
+  --bg-card: linear-gradient(155deg, #0c1018 0%, #06080d 100%);
+  --bg-chat: linear-gradient(180deg, #091326 0%, #0e1e3d 100%);
+  --bg-bot-msg: #0f1726;
+  --bg-user-msg: linear-gradient(135deg, #16326e 0%, #2151b5 100%);
+  --bg-chip: #0e1a33;
+  --bg-chip-hover: #162952;
+  --bg-input: #0a0f1a;
+  --bg-prop-card: rgba(12, 20, 36, 0.72);
+  --border-prop-card: rgba(38, 65, 115, 0.45);
+  --prop-line: #1a2b4a;
+  --prop-ring: #244785;
+  --prop-dot: #1c2c4a;
+  --orb-1: #102a5c;
+  --orb-2: #0a162e;
+
+  --text-main: #edf2fb;
+  --text-muted: #8fa4c7;
+  --text-light: #ffffff;
+
+  --border-main: #1b2f54;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --accent-glow: rgba(37, 99, 235, 0.28);
+
+  --wave-back: rgba(37, 99, 235, 0.22);
+  --wave-front: rgba(56, 139, 253, 0.16);
+  --gloss-sheen: rgba(147, 197, 253, 0.12);
+
+  --shadow-card: 0 28px 70px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.45);
+  --shadow-btn: 0 6px 18px rgba(37, 99, 235, 0.35);
+  --shadow-prop: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+body {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Minimalist background props in the empty window area */
+.window-props {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.prop-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: 0.6;
+  transition: background 0.35s ease;
+}
+
+.prop-orb-warm {
+  width: 360px;
+  height: 360px;
+  background: var(--orb-1);
+  top: -90px;
+  left: -70px;
+}
+
+.prop-orb-cool {
+  width: 400px;
+  height: 400px;
+  background: var(--orb-2);
+  bottom: -110px;
+  right: -80px;
+}
+
+.prop-dots {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background-image: radial-gradient(var(--prop-dot) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  opacity: 0.7;
+}
+
+.prop-dots-top {
+  top: 48px;
+  right: 64px;
+}
+
+.prop-dots-bottom {
+  bottom: 48px;
+  left: 64px;
+}
+
+.prop-card {
+  position: absolute;
+  background: var(--bg-prop-card);
+  border: 1px solid var(--border-prop-card);
+  border-radius: 16px;
+  box-shadow: var(--shadow-prop);
+  backdrop-filter: blur(10px);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.prop-card-left {
+  width: 150px;
+  top: 24%;
+  left: 5%;
+  transform: rotate(-4deg);
+}
+
+.prop-card-right {
+  width: 130px;
+  bottom: 22%;
+  right: 5%;
+  align-items: center;
+  transform: rotate(5deg);
+}
+
+.prop-line {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--prop-line);
+}
+
+.prop-line-short {
+  width: 48%;
+}
+
+.prop-line-mid {
+  width: 72%;
+}
+
+.prop-line-long {
+  width: 92%;
+}
+
+.prop-ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--prop-ring);
+}
+
+/* Main layout */
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 740px;
+  padding: 20px;
+}
+
+.chatbot-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-main);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  height: min(84vh, 720px);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* Gloss sheen sweep when hovering over the chatbot card */
+.chatbot-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, var(--gloss-sheen) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.chatbot-card:hover::before {
+  transform: translateX(120%);
+}
+
+/* Header */
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-main);
+  position: relative;
+  z-index: 1;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+.chat-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.chat-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-btn {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-bot-msg);
+  color: var(--text-main);
+  border: 1px solid var(--border-main);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.header-btn:hover {
+  background-color: var(--bg-chip-hover);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-1px);
+}
+
+/* Highlighted chat area with liquid wave hover effect */
+.chat-section {
+  position: relative;
+  flex: 1;
+  background: var(--bg-chat);
+  margin: 14px 18px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid var(--border-main);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.12);
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-behavior: smooth;
+}
+
+.chat-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-section::-webkit-scrollbar-thumb {
+  background-color: var(--accent-glow);
+  border-radius: 999px;
+}
+
+/* Liquid wave layers inside the chat section */
+.liquid-waves {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wave-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200%;
+  height: 95px;
+  opacity: 0.35;
+  transform: translateY(-12px);
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.wave-back {
+  fill: var(--wave-back);
+  animation: waveFlowSlow 12s linear infinite;
+  animation-play-state: paused;
+}
+
+.wave-front {
+  fill: var(--wave-front);
+  animation: waveFlowFast 8s linear infinite;
+  animation-play-state: paused;
+}
+
+/* Activate liquid wave motion when hovering over the chatbot or chat section */
+.chatbot-card:hover .wave-svg,
+.chat-section:hover .wave-svg {
+  opacity: 0.95;
+  transform: translateY(0);
+  animation-play-state: running;
+}
+
+/* Keep messages and welcome box above the liquid wave layer */
+.welcome-box,
+.msg-row {
+  position: relative;
+  z-index: 1;
+}
+
+/* Welcome box */
+.welcome-box {
+  margin: auto;
+  text-align: center;
+  max-width: 440px;
+  padding: 24px 18px;
+}
+
+.welcome-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.welcome-text {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.starter-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Interactive liquid wave fill on starter chips */
+.starter-chip {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-chip);
+  color: var(--text-main);
+  border: 1px solid var(--border-main);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.starter-chip::after {
+  content: "";
+  position: absolute;
+  left: -50%;
+  top: 100%;
+  width: 200%;
+  height: 200%;
+  background: var(--wave-front);
+  border-radius: 40%;
+  transition: top 0.55s ease;
+  pointer-events: none;
+}
+
+.starter-chip:hover {
+  background-color: var(--bg-chip-hover);
+  transform: translateY(-2px);
+}
+
+.starter-chip:hover::after {
+  top: -25%;
+  animation: liquidSpin 3.5s linear infinite;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Message rows */
+.msg-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 78%;
+  animation: fadeSlide 0.2s ease-out;
+}
+
+.msg-row-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.msg-row-bot {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.msg-bubble {
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.msg-user {
+  background: var(--bg-user-msg);
+  color: var(--text-light);
+  border-bottom-right-radius: 5px;
+  box-shadow: var(--shadow-btn);
+}
+
+.msg-bot {
+  background-color: var(--bg-bot-msg);
+  color: var(--text-main);
+  border: 1px solid var(--border-main);
+  border-bottom-left-radius: 5px;
+  box-shadow: var(--shadow-soft);
+}
+
+.msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  padding: 0 4px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.copy-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.copy-btn:hover {
+  background-color: var(--accent-glow);
+  color: var(--text-main);
+}
+
+/* Thinking dots */
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+}
+
+.typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  animation: pulseDot 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Input area */
+.chat-input-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-main);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-size: 0.94rem;
+  outline: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chat-input::placeholder {
+  color: var(--text-muted);
+}
+
+.chat-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Send button with liquid wave hover */
+.send-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: var(--accent);
+  color: var(--text-light);
+  border: none;
+  border-radius: 14px;
+  padding: 13px 18px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.send-btn::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  top: 105%;
+  width: 200%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 42%;
+  transition: top 0.55s ease;
+  pointer-events: none;
+}
+
+.send-btn:hover:not(:disabled) {
+  background-color: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.send-btn:hover:not(:disabled)::before {
+  top: -30%;
+  animation: liquidSpin 3s linear infinite;
+}
+
+.send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.send-icon {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes waveFlowSlow {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes waveFlowFast {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes liquidSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseDot {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Hide side props on smaller screens so the chat stays clean */
+@media (max-width: 1050px) {
+  .prop-card {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-wrapper {
+    padding: 10px;
+  }
+
+  .chatbot-card {
+    height: 92vh;
+    border-radius: 18px;
+  }
+
+  .chat-section {
+    margin: 10px 12px;
+    padding: 14px;
+  }
+
+  .msg-row {
+    max-width: 88%;
+  }
+
+  .prop-dots {
+    display: none;
+  }
+}
